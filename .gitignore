@@ -1,0 +1,5 @@
+# ไฟล์ database ที่มีข้อมูลจริง — ห้าม commit (repo นี้เป็น public)
+*_seed.xlsx
+*.local.xlsx
+__pycache__/
+node_modules/

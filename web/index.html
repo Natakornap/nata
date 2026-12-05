@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Construction Timeline Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js" crossorigin="anonymous" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 21V9l9-6 9 6v12h-6v-7H9v7H3z"/></svg>
+      </div>
+      <div>
+        <h1>Construction Timeline Tracker</h1>
+        <p id="backendLabel" class="muted small">กำลังโหลด…</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="userName" class="muted small"></span>
+      <button id="btnSignIn" class="btn primary" hidden>เข้าสู่ระบบ Microsoft</button>
+      <button id="btnSignOut" class="btn ghost" hidden>ออกจากระบบ</button>
+      <button id="btnSettings" class="btn ghost icon" title="ตั้งค่า" aria-label="ตั้งค่า">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.3-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <section class="summary" id="summary" aria-label="สรุปสถานะ"></section>
+
+    <section class="toolbar">
+      <input id="q" type="search" placeholder="ค้นหา Store no. / ชื่อสาขา / PM / Project code" aria-label="ค้นหา">
+      <select id="fStatus" aria-label="กรองตามสถานะ"><option value="">ทุกสถานะ</option></select>
+      <select id="fPm" aria-label="กรองตาม PM"><option value="">ทุก PM</option></select>
+      <label class="check"><input type="checkbox" id="fLate"> เฉพาะที่ล่าช้า</label>
+      <div class="spacer"></div>
+      <button id="btnRefresh" class="btn ghost">รีเฟรช</button>
+      <button id="btnExport" class="btn ghost">Export CSV</button>
+      <button id="btnAdd" class="btn primary">+ เพิ่มสาขา</button>
+    </section>
+
+    <section class="card table-wrap">
+      <table class="grid" id="grid">
+        <thead>
+          <tr>
+            <th data-sort="store_no">Store no.</th>
+            <th data-sort="store_name">Store Name</th>
+            <th data-sort="pm_name">PM</th>
+            <th data-sort="status">Status</th>
+            <th data-sort="target_go">Target GO</th>
+            <th data-sort="approve">Approve ?</th>
+            <th data-sort="progress_actual">%Progress</th>
+            <th>Milestone ถัดไป</th>
+            <th data-sort="updated_at">แก้ไขล่าสุด</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="empty" class="empty" hidden></div>
+    </section>
+  </main>
+
+  <!-- ฟอร์มแก้ไข -->
+  <dialog id="editor" class="sheet">
+    <form method="dialog" id="editorForm" novalidate>
+      <header class="sheet-head">
+        <div>
+          <h2 id="edTitle">เพิ่มสาขา</h2>
+          <p id="edSub" class="muted small"></p>
+        </div>
+        <div class="computed-pills" id="edPills"></div>
+        <button type="button" class="btn ghost icon" data-close aria-label="ปิด">✕</button>
+      </header>
+      <nav class="tabs" id="edTabs" role="tablist"></nav>
+      <div class="sheet-body" id="edBody"></div>
+      <footer class="sheet-foot">
+        <button type="button" id="btnDelete" class="btn danger ghost">ลบรายการ</button>
+        <div class="spacer"></div>
+        <span class="muted small" id="edMeta"></span>
+        <button type="button" class="btn ghost" data-close>ยกเลิก</button>
+        <button type="submit" id="btnSave" class="btn primary">บันทึก</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ตั้งค่า -->
+  <dialog id="settings" class="modal">
+    <form method="dialog" id="settingsForm">
+      <h2>ตั้งค่าการเชื่อมต่อ OneDrive</h2>
+      <p class="muted small">ค่าที่ตั้งจะถูกเก็บไว้ในเบราว์เซอร์นี้ ดูวิธีสร้าง Client ID ได้ใน README</p>
+      <label>Application (client) ID
+        <input name="clientId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off">
+      </label>
+      <label>Tenant
+        <input name="tenant" placeholder="common">
+      </label>
+      <label>ที่อยู่ไฟล์ใน OneDrive ของคุณ
+        <input name="filePath" placeholder="/ConstructionTracker/ConstructionTimelineDB.xlsx">
+      </label>
+      <label>หรือ ลิงก์แชร์ไฟล์ของทีม (ถ้ามี จะใช้แทนที่อยู่ไฟล์)
+        <input name="shareUrl" placeholder="https://1drv.ms/x/... หรือ https://xxx-my.sharepoint.com/...">
+      </label>
+      <div class="row2">
+        <label>ชื่อตาราง (Excel Table)<input name="tableName"></label>
+        <label>ชื่อชีต<input name="worksheet"></label>
+      </div>
+      <p class="muted small">ถ้าไม่ใส่ Client ID แอปจะทำงานใน <b>โหมดทดลอง</b> — ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น</p>
+      <div class="dialog-actions">
+        <button type="button" id="btnResetDemo" class="btn ghost danger">ล้างข้อมูลโหมดทดลอง</button>
+        <div class="spacer"></div>
+        <button value="cancel" class="btn ghost" formnovalidate>ยกเลิก</button>
+        <button value="save" class="btn primary">บันทึกและเชื่อมต่อใหม่</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- สร้างไฟล์ database -->
+  <dialog id="createDb" class="modal">
+    <form method="dialog">
+      <h2>ไม่พบไฟล์ database</h2>
+      <p>ไม่พบไฟล์ <code id="createDbPath"></code> ใน OneDrive ของคุณ</p>
+      <p class="muted small">ต้องการให้แอปสร้างไฟล์ database ใหม่ (Excel ที่มีตาราง Projects) ให้เลยหรือไม่?
+        หากมีไฟล์ที่เตรียมข้อมูลไว้แล้ว ให้อัปโหลดไฟล์นั้นไปยังตำแหน่งนี้ใน OneDrive แทน แล้วกดรีเฟรช</p>
+      <div class="dialog-actions">
+        <div class="spacer"></div>
+        <button value="cancel" class="btn ghost">ยกเลิก</button>
+        <button value="create" class="btn primary">สร้างไฟล์ใหม่</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="busy" class="busy" hidden><div class="spinner"></div><span id="busyText">กำลังทำงาน…</span></div>
+
+  <datalist id="pmList"></datalist>
+
+  <script src="js/config.js"></script>
+  <script src="js/compute.js"></script>
+  <script src="js/store-local.js"></script>
+  <script src="js/store-graph.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

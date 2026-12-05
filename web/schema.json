@@ -1,0 +1,1486 @@
+{
+ "version": 1,
+ "table": "Projects",
+ "worksheet": "Data",
+ "groups": [
+  {
+   "key": "general",
+   "title": "ข้อมูลทั่วไป",
+   "subtitle": "General"
+  },
+  {
+   "key": "capex",
+   "title": "CAPEX & Progress",
+   "subtitle": "CAPEX"
+  },
+  {
+   "key": "design",
+   "title": "Design & Approval",
+   "subtitle": "RIC / Layout"
+  },
+  {
+   "key": "bidding",
+   "title": "Permit & Bidding",
+   "subtitle": "ใบอนุญาต / ประมูล"
+  },
+  {
+   "key": "construction",
+   "title": "Construction",
+   "subtitle": "งานก่อสร้าง"
+  },
+  {
+   "key": "opening",
+   "title": "Opening / GO",
+   "subtitle": "เปิดสาขา"
+  },
+  {
+   "key": "remark",
+   "title": "Remark",
+   "subtitle": "หมายเหตุ"
+  }
+ ],
+ "milestones": [
+  {
+   "key": "study",
+   "label": "Study",
+   "group": "design",
+   "owner": "Beer",
+   "parts": "a"
+  },
+  {
+   "key": "sf_ric",
+   "label": "SF RIC Approved",
+   "group": "design",
+   "owner": "Beer",
+   "parts": "tpa"
+  },
+  {
+   "key": "mall_ric",
+   "label": "Mall RIC Approved",
+   "group": "design",
+   "owner": "Beer",
+   "parts": "tpa"
+  },
+  {
+   "key": "final_layout",
+   "label": "Final Layout (+30 d)",
+   "group": "design",
+   "owner": "Beer",
+   "parts": "tpa",
+   "targetFormula": "sf_ric+30"
+  },
+  {
+   "key": "perspective",
+   "label": "Perspective Received (+30 d)",
+   "group": "design",
+   "owner": "Beer/PM",
+   "parts": "tpa",
+   "targetFormula": "sf_ric+30"
+  },
+  {
+   "key": "phasing",
+   "label": "Phasing details (+45 d)",
+   "group": "bidding",
+   "owner": "PM",
+   "parts": "tpa",
+   "targetFormula": "final_layout+15"
+  },
+  {
+   "key": "permit",
+   "label": "Permit Received",
+   "group": "bidding",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "bid_piling",
+   "label": "1. Bidding - Piling",
+   "group": "bidding",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "bid_main",
+   "label": "2. Bidding - Main",
+   "group": "bidding",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "bid_me",
+   "label": "3. Bidding - M&E",
+   "group": "bidding",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "bid_interior",
+   "label": "4. Bidding - Interior",
+   "group": "bidding",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "bid_refrigerator",
+   "label": "5. Bidding - Refrigerator",
+   "group": "bidding",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "bid_signage",
+   "label": "6. Bidding - Signage",
+   "group": "bidding",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "sf_start",
+   "label": "Sales floor - Start",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "sf_finish",
+   "label": "Sales floor - Finish",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "boh_start",
+   "label": "BOH - Start",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "boh_finish",
+   "label": "BOH - Finish",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "mall_impr_start",
+   "label": "Mall Improvement - Start",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "mall_impr_finish",
+   "label": "Mall Improvement - Finish",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "mall_ext_start",
+   "label": "Mall Extension - Start",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "mall_ext_finish",
+   "label": "Mall Extension - Finish",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "mall_ext_roof_start",
+   "label": "Mall Extension (Close Roof) - Start",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "mall_ext_roof_finish",
+   "label": "Mall Extension (Close Roof) - Finish",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "mall_ext_bldg_start",
+   "label": "Mall Extension (Close Building) - Start",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "mall_ext_bldg_finish",
+   "label": "Mall Extension (Close Building) - Finish",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "common_start",
+   "label": "Common area - Start",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "common_finish",
+   "label": "Common area - Finish",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "parking_start",
+   "label": "Parking & Landscape - Start",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "parking_finish",
+   "label": "Parking & Landscape - Finish",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "restroom_start",
+   "label": "Restroom - Start",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "restroom_finish",
+   "label": "Restroom - Finish",
+   "group": "construction",
+   "owner": "PM",
+   "parts": "tpa"
+  },
+  {
+   "key": "pre_rwa",
+   "label": "Pre-RWA",
+   "group": "opening",
+   "owner": "PM",
+   "parts": "a",
+   "targetFormula": "go-30"
+  },
+  {
+   "key": "raw1",
+   "label": "RAW 1",
+   "group": "opening",
+   "owner": "PM",
+   "parts": "a",
+   "targetFormula": "go-21"
+  },
+  {
+   "key": "raw2",
+   "label": "RAW 2",
+   "group": "opening",
+   "owner": "PM",
+   "parts": "a",
+   "targetFormula": "go-7"
+  },
+  {
+   "key": "go",
+   "label": "GO / Open",
+   "group": "opening",
+   "owner": "PM",
+   "parts": "tpa"
+  }
+ ],
+ "fields": [
+  {
+   "key": "store_no",
+   "header": "Store no.",
+   "type": "text",
+   "group": "general",
+   "owner": "Natakorn",
+   "required": true,
+   "col": "B"
+  },
+  {
+   "key": "store_name",
+   "header": "Store Name",
+   "type": "text",
+   "group": "general",
+   "owner": "Natakorn",
+   "required": true,
+   "col": "C"
+  },
+  {
+   "key": "status",
+   "header": "Status",
+   "type": "computed",
+   "group": "general",
+   "owner": "",
+   "col": "D"
+  },
+  {
+   "key": "target_go",
+   "header": "Target GO",
+   "type": "computed",
+   "group": "general",
+   "owner": "",
+   "col": "E"
+  },
+  {
+   "key": "approve",
+   "header": "Approve ?",
+   "type": "computed",
+   "group": "general",
+   "owner": "",
+   "col": "F"
+  },
+  {
+   "key": "scope",
+   "header": "Scope",
+   "type": "text",
+   "group": "general",
+   "owner": "Natakorn",
+   "col": "G"
+  },
+  {
+   "key": "pm_name",
+   "header": "PM name",
+   "type": "text",
+   "group": "general",
+   "owner": "Natakorn",
+   "col": "H",
+   "suggest": true
+  },
+  {
+   "key": "project_code",
+   "header": "Project Code",
+   "type": "text",
+   "group": "general",
+   "owner": "Natakorn",
+   "col": "I"
+  },
+  {
+   "key": "capex_approved",
+   "header": "Approved CAPEX",
+   "type": "computed",
+   "group": "capex",
+   "owner": "",
+   "col": "J",
+   "format": "number"
+  },
+  {
+   "key": "capex_sf_approved",
+   "header": "SF Approved CAPEX",
+   "type": "number",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "K"
+  },
+  {
+   "key": "capex_mall_impr_approved",
+   "header": "Mall Impr Approved CAPEX",
+   "type": "number",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "L"
+  },
+  {
+   "key": "capex_mall_ext_approved",
+   "header": "Mall Ext Approved CAPEX",
+   "type": "number",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "M"
+  },
+  {
+   "key": "capex_actual",
+   "header": "Actual CAPEX",
+   "type": "computed",
+   "group": "capex",
+   "owner": "",
+   "col": "N",
+   "format": "number"
+  },
+  {
+   "key": "capex_actual_y26",
+   "header": "Actual CAPEX Y26",
+   "type": "number",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "O"
+  },
+  {
+   "key": "capex_actual_y27",
+   "header": "Actual CAPEX Y27",
+   "type": "number",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "P"
+  },
+  {
+   "key": "capex_actual_y28",
+   "header": "Actual CAPEX Y28",
+   "type": "number",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "Q"
+  },
+  {
+   "key": "capex_actual_y29",
+   "header": "Actual CAPEX Y29",
+   "type": "number",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "R"
+  },
+  {
+   "key": "capex_sf_actual",
+   "header": "SF Actual CAPEX",
+   "type": "number",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "S"
+  },
+  {
+   "key": "capex_mall_impr_actual",
+   "header": "Mall Impr Actual CAPEX",
+   "type": "number",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "T"
+  },
+  {
+   "key": "capex_mall_ext_actual",
+   "header": "Mall Ext Actual CAPEX",
+   "type": "number",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "U"
+  },
+  {
+   "key": "progress_target",
+   "header": "%Progress Target",
+   "type": "percent",
+   "group": "capex",
+   "owner": "Natakorn",
+   "col": "V"
+  },
+  {
+   "key": "progress_actual",
+   "header": "%Progress Actual",
+   "type": "percent",
+   "group": "capex",
+   "owner": "Beer",
+   "col": "W"
+  },
+  {
+   "key": "study_a",
+   "header": "Study - Actual",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer",
+   "milestone": "study",
+   "part": "a",
+   "col": "X"
+  },
+  {
+   "key": "sf_ric_t",
+   "header": "SF RIC Approved - Target",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer",
+   "milestone": "sf_ric",
+   "part": "t",
+   "col": "Y"
+  },
+  {
+   "key": "sf_ric_p",
+   "header": "SF RIC Approved - Plan",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer",
+   "milestone": "sf_ric",
+   "part": "p",
+   "col": "Z"
+  },
+  {
+   "key": "sf_ric_a",
+   "header": "SF RIC Approved - Actual",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer",
+   "milestone": "sf_ric",
+   "part": "a",
+   "col": "AA"
+  },
+  {
+   "key": "mall_ric_t",
+   "header": "Mall RIC Approved - Target",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer",
+   "milestone": "mall_ric",
+   "part": "t",
+   "col": "AB"
+  },
+  {
+   "key": "mall_ric_p",
+   "header": "Mall RIC Approved - Plan",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer",
+   "milestone": "mall_ric",
+   "part": "p",
+   "col": "AC"
+  },
+  {
+   "key": "mall_ric_a",
+   "header": "Mall RIC Approved - Actual",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer",
+   "milestone": "mall_ric",
+   "part": "a",
+   "col": "AD"
+  },
+  {
+   "key": "final_layout_t",
+   "header": "Final Layout (+30 d) - Target",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer",
+   "milestone": "final_layout",
+   "part": "t",
+   "col": "AE",
+   "computedFrom": "sf_ric+30",
+   "locked": true
+  },
+  {
+   "key": "final_layout_p",
+   "header": "Final Layout (+30 d) - Plan",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer",
+   "milestone": "final_layout",
+   "part": "p",
+   "col": "AF"
+  },
+  {
+   "key": "final_layout_a",
+   "header": "Final Layout (+30 d) - Actual",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer",
+   "milestone": "final_layout",
+   "part": "a",
+   "col": "AG"
+  },
+  {
+   "key": "perspective_t",
+   "header": "Perspective Received (+30 d) - Target",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer/PM",
+   "milestone": "perspective",
+   "part": "t",
+   "col": "AH",
+   "computedFrom": "sf_ric+30",
+   "locked": true
+  },
+  {
+   "key": "perspective_p",
+   "header": "Perspective Received (+30 d) - Plan",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer/PM",
+   "milestone": "perspective",
+   "part": "p",
+   "col": "AI"
+  },
+  {
+   "key": "perspective_a",
+   "header": "Perspective Received (+30 d) - Actual",
+   "type": "date",
+   "group": "design",
+   "owner": "Beer/PM",
+   "milestone": "perspective",
+   "part": "a",
+   "col": "AJ"
+  },
+  {
+   "key": "phasing_t",
+   "header": "Phasing details (+45 d) - Target",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "phasing",
+   "part": "t",
+   "col": "AK",
+   "computedFrom": "final_layout+15",
+   "locked": true
+  },
+  {
+   "key": "phasing_p",
+   "header": "Phasing details (+45 d) - Plan",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "phasing",
+   "part": "p",
+   "col": "AL"
+  },
+  {
+   "key": "phasing_a",
+   "header": "Phasing details (+45 d) - Actual",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "phasing",
+   "part": "a",
+   "col": "AM"
+  },
+  {
+   "key": "permit_t",
+   "header": "Permit Received - Target",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "permit",
+   "part": "t",
+   "col": "AN"
+  },
+  {
+   "key": "permit_p",
+   "header": "Permit Received - Plan",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "permit",
+   "part": "p",
+   "col": "AO"
+  },
+  {
+   "key": "permit_a",
+   "header": "Permit Received - Actual",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "permit",
+   "part": "a",
+   "col": "AP"
+  },
+  {
+   "key": "bid_piling_t",
+   "header": "1. Bidding - Piling - Target",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_piling",
+   "part": "t",
+   "col": "AQ"
+  },
+  {
+   "key": "bid_piling_p",
+   "header": "1. Bidding - Piling - Plan",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_piling",
+   "part": "p",
+   "col": "AR"
+  },
+  {
+   "key": "bid_piling_a",
+   "header": "1. Bidding - Piling - Actual",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_piling",
+   "part": "a",
+   "col": "AS"
+  },
+  {
+   "key": "bid_main_t",
+   "header": "2. Bidding - Main - Target",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_main",
+   "part": "t",
+   "col": "AT"
+  },
+  {
+   "key": "bid_main_p",
+   "header": "2. Bidding - Main - Plan",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_main",
+   "part": "p",
+   "col": "AU"
+  },
+  {
+   "key": "bid_main_a",
+   "header": "2. Bidding - Main - Actual",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_main",
+   "part": "a",
+   "col": "AV"
+  },
+  {
+   "key": "bid_me_t",
+   "header": "3. Bidding - M&E - Target",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_me",
+   "part": "t",
+   "col": "AW"
+  },
+  {
+   "key": "bid_me_p",
+   "header": "3. Bidding - M&E - Plan",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_me",
+   "part": "p",
+   "col": "AX"
+  },
+  {
+   "key": "bid_me_a",
+   "header": "3. Bidding - M&E - Actual",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_me",
+   "part": "a",
+   "col": "AY"
+  },
+  {
+   "key": "bid_interior_t",
+   "header": "4. Bidding - Interior - Target",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_interior",
+   "part": "t",
+   "col": "AZ"
+  },
+  {
+   "key": "bid_interior_p",
+   "header": "4. Bidding - Interior - Plan",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_interior",
+   "part": "p",
+   "col": "BA"
+  },
+  {
+   "key": "bid_interior_a",
+   "header": "4. Bidding - Interior - Actual",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_interior",
+   "part": "a",
+   "col": "BB"
+  },
+  {
+   "key": "bid_refrigerator_t",
+   "header": "5. Bidding - Refrigerator - Target",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_refrigerator",
+   "part": "t",
+   "col": "BC"
+  },
+  {
+   "key": "bid_refrigerator_p",
+   "header": "5. Bidding - Refrigerator - Plan",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_refrigerator",
+   "part": "p",
+   "col": "BD"
+  },
+  {
+   "key": "bid_refrigerator_a",
+   "header": "5. Bidding - Refrigerator - Actual",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_refrigerator",
+   "part": "a",
+   "col": "BE"
+  },
+  {
+   "key": "bid_signage_t",
+   "header": "6. Bidding - Signage - Target",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_signage",
+   "part": "t",
+   "col": "BF"
+  },
+  {
+   "key": "bid_signage_p",
+   "header": "6. Bidding - Signage - Plan",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_signage",
+   "part": "p",
+   "col": "BG"
+  },
+  {
+   "key": "bid_signage_a",
+   "header": "6. Bidding - Signage - Actual",
+   "type": "date",
+   "group": "bidding",
+   "owner": "PM",
+   "milestone": "bid_signage",
+   "part": "a",
+   "col": "BH"
+  },
+  {
+   "key": "sf_start_t",
+   "header": "Sales floor - Start - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "sf_start",
+   "part": "t",
+   "col": "BI"
+  },
+  {
+   "key": "sf_start_p",
+   "header": "Sales floor - Start - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "sf_start",
+   "part": "p",
+   "col": "BJ"
+  },
+  {
+   "key": "sf_start_a",
+   "header": "Sales floor - Start - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "sf_start",
+   "part": "a",
+   "col": "BK"
+  },
+  {
+   "key": "sf_finish_t",
+   "header": "Sales floor - Finish - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "sf_finish",
+   "part": "t",
+   "col": "BL"
+  },
+  {
+   "key": "sf_finish_p",
+   "header": "Sales floor - Finish - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "sf_finish",
+   "part": "p",
+   "col": "BM"
+  },
+  {
+   "key": "sf_finish_a",
+   "header": "Sales floor - Finish - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "sf_finish",
+   "part": "a",
+   "col": "BN"
+  },
+  {
+   "key": "boh_start_t",
+   "header": "BOH - Start - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "boh_start",
+   "part": "t",
+   "col": "BO"
+  },
+  {
+   "key": "boh_start_p",
+   "header": "BOH - Start - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "boh_start",
+   "part": "p",
+   "col": "BP"
+  },
+  {
+   "key": "boh_start_a",
+   "header": "BOH - Start - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "boh_start",
+   "part": "a",
+   "col": "BQ"
+  },
+  {
+   "key": "boh_finish_t",
+   "header": "BOH - Finish - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "boh_finish",
+   "part": "t",
+   "col": "BR"
+  },
+  {
+   "key": "boh_finish_p",
+   "header": "BOH - Finish - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "boh_finish",
+   "part": "p",
+   "col": "BS"
+  },
+  {
+   "key": "boh_finish_a",
+   "header": "BOH - Finish - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "boh_finish",
+   "part": "a",
+   "col": "BT"
+  },
+  {
+   "key": "mall_impr_start_t",
+   "header": "Mall Improvement - Start - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_impr_start",
+   "part": "t",
+   "col": "BU"
+  },
+  {
+   "key": "mall_impr_start_p",
+   "header": "Mall Improvement - Start - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_impr_start",
+   "part": "p",
+   "col": "BV"
+  },
+  {
+   "key": "mall_impr_start_a",
+   "header": "Mall Improvement - Start - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_impr_start",
+   "part": "a",
+   "col": "BW"
+  },
+  {
+   "key": "mall_impr_finish_t",
+   "header": "Mall Improvement - Finish - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_impr_finish",
+   "part": "t",
+   "col": "BX"
+  },
+  {
+   "key": "mall_impr_finish_p",
+   "header": "Mall Improvement - Finish - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_impr_finish",
+   "part": "p",
+   "col": "BY"
+  },
+  {
+   "key": "mall_impr_finish_a",
+   "header": "Mall Improvement - Finish - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_impr_finish",
+   "part": "a",
+   "col": "BZ"
+  },
+  {
+   "key": "mall_ext_start_t",
+   "header": "Mall Extension - Start - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_start",
+   "part": "t",
+   "col": "CA"
+  },
+  {
+   "key": "mall_ext_start_p",
+   "header": "Mall Extension - Start - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_start",
+   "part": "p",
+   "col": "CB"
+  },
+  {
+   "key": "mall_ext_start_a",
+   "header": "Mall Extension - Start - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_start",
+   "part": "a",
+   "col": "CC"
+  },
+  {
+   "key": "mall_ext_finish_t",
+   "header": "Mall Extension - Finish - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_finish",
+   "part": "t",
+   "col": "CD"
+  },
+  {
+   "key": "mall_ext_finish_p",
+   "header": "Mall Extension - Finish - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_finish",
+   "part": "p",
+   "col": "CE"
+  },
+  {
+   "key": "mall_ext_finish_a",
+   "header": "Mall Extension - Finish - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_finish",
+   "part": "a",
+   "col": "CF"
+  },
+  {
+   "key": "mall_ext_roof_start_t",
+   "header": "Mall Extension (Close Roof) - Start - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_roof_start",
+   "part": "t",
+   "col": "CG"
+  },
+  {
+   "key": "mall_ext_roof_start_p",
+   "header": "Mall Extension (Close Roof) - Start - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_roof_start",
+   "part": "p",
+   "col": "CH"
+  },
+  {
+   "key": "mall_ext_roof_start_a",
+   "header": "Mall Extension (Close Roof) - Start - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_roof_start",
+   "part": "a",
+   "col": "CI"
+  },
+  {
+   "key": "mall_ext_roof_finish_t",
+   "header": "Mall Extension (Close Roof) - Finish - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_roof_finish",
+   "part": "t",
+   "col": "CJ"
+  },
+  {
+   "key": "mall_ext_roof_finish_p",
+   "header": "Mall Extension (Close Roof) - Finish - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_roof_finish",
+   "part": "p",
+   "col": "CK"
+  },
+  {
+   "key": "mall_ext_roof_finish_a",
+   "header": "Mall Extension (Close Roof) - Finish - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_roof_finish",
+   "part": "a",
+   "col": "CL"
+  },
+  {
+   "key": "mall_ext_bldg_start_t",
+   "header": "Mall Extension (Close Building) - Start - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_bldg_start",
+   "part": "t",
+   "col": "CM"
+  },
+  {
+   "key": "mall_ext_bldg_start_p",
+   "header": "Mall Extension (Close Building) - Start - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_bldg_start",
+   "part": "p",
+   "col": "CN"
+  },
+  {
+   "key": "mall_ext_bldg_start_a",
+   "header": "Mall Extension (Close Building) - Start - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_bldg_start",
+   "part": "a",
+   "col": "CO"
+  },
+  {
+   "key": "mall_ext_bldg_finish_t",
+   "header": "Mall Extension (Close Building) - Finish - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_bldg_finish",
+   "part": "t",
+   "col": "CP"
+  },
+  {
+   "key": "mall_ext_bldg_finish_p",
+   "header": "Mall Extension (Close Building) - Finish - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_bldg_finish",
+   "part": "p",
+   "col": "CQ"
+  },
+  {
+   "key": "mall_ext_bldg_finish_a",
+   "header": "Mall Extension (Close Building) - Finish - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "mall_ext_bldg_finish",
+   "part": "a",
+   "col": "CR"
+  },
+  {
+   "key": "common_start_t",
+   "header": "Common area - Start - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "common_start",
+   "part": "t",
+   "col": "CS"
+  },
+  {
+   "key": "common_start_p",
+   "header": "Common area - Start - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "common_start",
+   "part": "p",
+   "col": "CT"
+  },
+  {
+   "key": "common_start_a",
+   "header": "Common area - Start - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "common_start",
+   "part": "a",
+   "col": "CU"
+  },
+  {
+   "key": "common_finish_t",
+   "header": "Common area - Finish - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "common_finish",
+   "part": "t",
+   "col": "CV"
+  },
+  {
+   "key": "common_finish_p",
+   "header": "Common area - Finish - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "common_finish",
+   "part": "p",
+   "col": "CW"
+  },
+  {
+   "key": "common_finish_a",
+   "header": "Common area - Finish - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "common_finish",
+   "part": "a",
+   "col": "CX"
+  },
+  {
+   "key": "parking_start_t",
+   "header": "Parking & Landscape - Start - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "parking_start",
+   "part": "t",
+   "col": "CY"
+  },
+  {
+   "key": "parking_start_p",
+   "header": "Parking & Landscape - Start - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "parking_start",
+   "part": "p",
+   "col": "CZ"
+  },
+  {
+   "key": "parking_start_a",
+   "header": "Parking & Landscape - Start - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "parking_start",
+   "part": "a",
+   "col": "DA"
+  },
+  {
+   "key": "parking_finish_t",
+   "header": "Parking & Landscape - Finish - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "parking_finish",
+   "part": "t",
+   "col": "DB"
+  },
+  {
+   "key": "parking_finish_p",
+   "header": "Parking & Landscape - Finish - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "parking_finish",
+   "part": "p",
+   "col": "DC"
+  },
+  {
+   "key": "parking_finish_a",
+   "header": "Parking & Landscape - Finish - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "parking_finish",
+   "part": "a",
+   "col": "DD"
+  },
+  {
+   "key": "restroom_start_t",
+   "header": "Restroom - Start - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "restroom_start",
+   "part": "t",
+   "col": "DE"
+  },
+  {
+   "key": "restroom_start_p",
+   "header": "Restroom - Start - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "restroom_start",
+   "part": "p",
+   "col": "DF"
+  },
+  {
+   "key": "restroom_start_a",
+   "header": "Restroom - Start - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "restroom_start",
+   "part": "a",
+   "col": "DG"
+  },
+  {
+   "key": "restroom_finish_t",
+   "header": "Restroom - Finish - Target",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "restroom_finish",
+   "part": "t",
+   "col": "DH"
+  },
+  {
+   "key": "restroom_finish_p",
+   "header": "Restroom - Finish - Plan",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "restroom_finish",
+   "part": "p",
+   "col": "DI"
+  },
+  {
+   "key": "restroom_finish_a",
+   "header": "Restroom - Finish - Actual",
+   "type": "date",
+   "group": "construction",
+   "owner": "PM",
+   "milestone": "restroom_finish",
+   "part": "a",
+   "col": "DJ"
+  },
+  {
+   "key": "pre_rwa_a",
+   "header": "Pre-RWA - Actual",
+   "type": "date",
+   "group": "opening",
+   "owner": "PM",
+   "milestone": "pre_rwa",
+   "part": "a",
+   "col": "DK",
+   "prefill": "go-30"
+  },
+  {
+   "key": "raw1_a",
+   "header": "RAW 1 - Actual",
+   "type": "date",
+   "group": "opening",
+   "owner": "PM",
+   "milestone": "raw1",
+   "part": "a",
+   "col": "DL",
+   "prefill": "go-21"
+  },
+  {
+   "key": "raw2_a",
+   "header": "RAW 2 - Actual",
+   "type": "date",
+   "group": "opening",
+   "owner": "PM",
+   "milestone": "raw2",
+   "part": "a",
+   "col": "DM",
+   "prefill": "go-7"
+  },
+  {
+   "key": "go_t",
+   "header": "GO / Open - Target",
+   "type": "date",
+   "group": "opening",
+   "owner": "PM",
+   "milestone": "go",
+   "part": "t",
+   "col": "DN"
+  },
+  {
+   "key": "go_p",
+   "header": "GO / Open - Plan",
+   "type": "date",
+   "group": "opening",
+   "owner": "PM",
+   "milestone": "go",
+   "part": "p",
+   "col": "DO"
+  },
+  {
+   "key": "go_a",
+   "header": "GO / Open - Actual",
+   "type": "date",
+   "group": "opening",
+   "owner": "PM",
+   "milestone": "go",
+   "part": "a",
+   "col": "DP"
+  },
+  {
+   "key": "remark",
+   "header": "Delay Reason / Remark",
+   "type": "textarea",
+   "group": "remark",
+   "owner": "",
+   "col": "DQ"
+  },
+  {
+   "key": "id",
+   "header": "ID",
+   "type": "meta",
+   "group": "meta",
+   "owner": ""
+  },
+  {
+   "key": "updated_at",
+   "header": "Updated At",
+   "type": "meta",
+   "group": "meta",
+   "owner": ""
+  },
+  {
+   "key": "updated_by",
+   "header": "Updated By",
+   "type": "meta",
+   "group": "meta",
+   "owner": ""
+  }
+ ]
+}
