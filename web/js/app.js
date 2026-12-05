@@ -18,6 +18,16 @@
     t.textContent = msg; t.className = "toast show " + kind;
     clearTimeout(t._h); t._h = setTimeout(() => (t.className = "toast"), kind === "error" ? 7000 : 3000);
   }
+  // กล่องยืนยันในหน้าเว็บ (แทน window.confirm ซึ่งบางเบราว์เซอร์/iframe บล็อก)
+  function askConfirm(message) {
+    return new Promise((resolve) => {
+      const dlg = $("#confirmDlg");
+      $("#confirmMsg").textContent = message;
+      dlg.returnValue = "";
+      dlg.addEventListener("close", () => resolve(dlg.returnValue === "ok"), { once: true });
+      dlg.showModal();
+    });
+  }
   async function busy(text, fn) {
     $("#busyText").textContent = text; $("#busy").hidden = false;
     try { return await fn(); } finally { $("#busy").hidden = true; }
@@ -33,7 +43,8 @@
 
   // ---------- settings ----------
   function loadSettings() {
-    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"); } catch (_) {}
     return Object.assign({}, window.APP_CONFIG, saved);
   }
 
@@ -354,7 +365,7 @@
     } catch (e) {
       if (e.conflict) {
         const who = e.conflict.updated_by || "ผู้ใช้อื่น";
-        if (!confirm(`รายการนี้ถูกแก้ไขโดย ${who} เมื่อ ${(e.conflict.updated_at || "").replace("T", " ")} หลังจากที่คุณเปิดฟอร์ม\n\nกด OK เพื่อบันทึกทับข้อมูลของเขา หรือ Cancel เพื่อยกเลิกแล้วโหลดข้อมูลล่าสุด`)) {
+        if (!await askConfirm(`รายการนี้ถูกแก้ไขโดย ${who} เมื่อ ${(e.conflict.updated_at || "").replace("T", " ")} หลังจากที่คุณเปิดฟอร์ม\n\nกด OK เพื่อบันทึกทับข้อมูลของเขา หรือ Cancel เพื่อยกเลิกแล้วโหลดข้อมูลล่าสุด`)) {
           $("#editor").close(); await reload(); return;
         }
         try { await busy("กำลังบันทึก…", () => state.store.update(r)); } catch (e2) { toast("บันทึกไม่สำเร็จ: " + e2.message, "error"); return; }
@@ -369,7 +380,7 @@
 
   async function removeCurrent() {
     const r = state.original;
-    if (!r || !confirm(`ลบ ${r.store_no} · ${r.store_name} ออกจาก database?\nการลบนี้ย้อนกลับไม่ได้ (ยกเว้นกู้จาก Version history ของไฟล์ใน OneDrive)`)) return;
+    if (!r || !await askConfirm(`ลบ ${r.store_no} · ${r.store_name} ออกจาก database?\nการลบนี้ย้อนกลับไม่ได้ (ยกเว้นกู้จาก Version history ของไฟล์ใน OneDrive)`)) return;
     try {
       await busy("กำลังลบ…", () => state.store.remove(r.id));
       $("#editor").close(); toast("ลบแล้ว", "ok"); await reload();
@@ -465,12 +476,12 @@
       for (const k of ["clientId", "tenant", "filePath", "shareUrl", "tableName", "worksheet"]) s[k] = f.elements[k].value.trim();
       s.tenant = s.tenant || "common"; s.tableName = s.tableName || "Projects"; s.worksheet = s.worksheet || "Data";
       s.filePath = s.filePath || window.APP_CONFIG.filePath;
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch (_) { toast("เบราว์เซอร์นี้บันทึกการตั้งค่าไม่ได้ — ให้แก้ใน js/config.js แทน", "error"); return; }
       location.reload();
     });
     $("#btnResetDemo").onclick = async () => {
-      if (!confirm("ล้างข้อมูลทั้งหมดในโหมดทดลอง (เฉพาะในเบราว์เซอร์นี้)?")) return;
-      localStorage.removeItem("ctt.demo.records");
+      if (!await askConfirm("ล้างข้อมูลทั้งหมดในโหมดทดลอง (เฉพาะในเบราว์เซอร์นี้)?")) return;
+      try { localStorage.removeItem("ctt.demo.records"); } catch (_) {}
       location.reload();
     };
   }

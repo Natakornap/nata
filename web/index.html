@@ -136,6 +136,19 @@
     </form>
   </dialog>
 
+  <!-- กล่องยืนยัน -->
+  <dialog id="confirmDlg" class="modal">
+    <form method="dialog">
+      <h2>ยืนยัน</h2>
+      <p id="confirmMsg" style="white-space:pre-line"></p>
+      <div class="dialog-actions">
+        <div class="spacer"></div>
+        <button value="cancel" class="btn ghost">ยกเลิก</button>
+        <button value="ok" class="btn primary">ตกลง</button>
+      </div>
+    </form>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="busy" class="busy" hidden><div class="spinner"></div><span id="busyText">กำลังทำงาน…</span></div>
 

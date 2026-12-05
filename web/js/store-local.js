@@ -1,8 +1,18 @@
 // Backend โหมดทดลอง: เก็บข้อมูลไว้ใน localStorage ของเบราว์เซอร์ (ไม่เชื่อม OneDrive)
 (function () {
   const KEY = "ctt.demo.records";
-  const read = () => JSON.parse(localStorage.getItem(KEY) || "[]");
-  const write = (rows) => localStorage.setItem(KEY, JSON.stringify(rows));
+  // ถ้าเบราว์เซอร์ไม่อนุญาต localStorage จะเก็บในหน่วยความจำแทน (หายเมื่อรีเฟรช)
+  let memory = null;
+  const read = () => {
+    let raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (_) { raw = memory; }
+    if (raw === null || raw === undefined) return window.DEMO_SEED ? JSON.parse(JSON.stringify(window.DEMO_SEED)) : [];
+    return JSON.parse(raw);
+  };
+  const write = (rows) => {
+    const raw = JSON.stringify(rows);
+    try { localStorage.setItem(KEY, raw); } catch (_) { memory = raw; }
+  };
 
   class LocalStore {
     get label() { return "โหมดทดลอง (เก็บในเบราว์เซอร์นี้เท่านั้น)"; }
